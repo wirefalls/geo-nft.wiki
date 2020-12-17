@@ -2,13 +2,15 @@
 
 ## Installation Guide - GeoIP for nftables
 
-#### Installation
+### Installation
 
 ***Depending on your file system permissions, you will likely have to execute some of the commands below with sudo or similar to avoid permission errors. You can use*** `sudo -s` ***in a terminal to keep from having to type sudo before every command, then type 'exit' to return to your normal user command prompt when you're finished with the installation. Always exercise caution when running with elevated privileges.***
 
 *See the **Notes** section near the end of the [[User Guide|User-Guide]] for details on the variable and file naming convention used for GeoIP sets.*
 
-&nbsp; &nbsp;Create a directory on your system for the **GeoIP for nftables** project files. The default location is `/etc/nftables/geoip`
+&nbsp;
+
+Create a directory on your system for the **GeoIP for nftables** project files. The default location is `/etc/nftables/geoip`
 ```
   mkdir -p /etc/nftables/geoip
 ```
@@ -52,7 +54,7 @@ The `geoip-nft.sh` script takes about 10 seconds to run on a system with SSD sto
 
 ### Automatic GeoIP Database Updates
 
-&nbsp; &nbsp;The free db-ip.com geoip database is usually updated on the 1st of each month, according to [the FAQ](https://db-ip.com/faq.php).  The included systemd `geoip-update.service` and `geoip-update.timer` files located in `/etc/nftables/geoip/files` directory can be used to automatically run the geoip-nft.sh script at midnight on the second day of each month if desired. You can edit the file `geoip-update.timer` as needed to run on a different day or at a different time. If your computer is turned off during the scheduled update time then systemd will run the `geoip-nft.sh` scrip during the next system boot. **Since the filename of the db-ip.com database includes the current date, your system time must be accurate to determine the correct filename to download.**
+&nbsp; &nbsp;The free db-ip.com geoip database is usually updated on the 1st of each month, according to [the FAQ](https://db-ip.com/faq.php).  The included systemd `geoip-update.service` and `geoip-update.timer` files located in `/etc/nftables/geoip/files` directory can be used to automatically run the `geoip-nft.sh` script at midnight on the second day of each month if desired. You can edit the file `geoip-update.timer` as needed to run on a different day or at a different time. If your computer is turned off during the scheduled update time then systemd will run the `geoip-nft.sh` scrip during the next system boot. **Since the filename of the db-ip.com database includes the current date, your system time must be accurate to determine the correct filename to download.**
 
 To set up automatic database updates first add a soft link to the `geoip-nft.sh` script in /usr/sbin.
 ```
@@ -68,7 +70,6 @@ ln -sf /etc/nftables/geoip/systemd/geoip-update.service /etc/systemd/system/geoi
 Then enable the timer to run at boot time, and start it. This will automatically create a soft link to the timer file in `/etc/systemd/system/timers.target.wants/geoip-update.timer`
 ```
 systemctl enable --now geoip-update.timer
-
 ```
 
 List the systemd timers on your system to verify the `geoip-update.timer` is running.
@@ -83,8 +84,9 @@ systemctl list-timers --all
 
 The next run time for the timer may not be exactly at midnight since the `geoip-update.timer` file has a random 0-300 second delay to allow time for other programs to run that are also scheduled at midnight.
 
-&nbsp;
-##### Network Wait Service
+
+#### Network Wait Service  
+
 &nbsp; &nbsp;As mentioned, if your system is turned off when the GeoIP database is due to be automatically updated then systemd will run the `geoip-nft.sh` script during the next system startup. To do this successfully, systemd needs to wait until the network is up and running before it runs the `geoip-nft.sh` script to download the new database. This requires the correct network wait service to be enabled. You can check to see if either of the two common wait services are enabled (usually only one should be) with:
 ```
 systemctl is-enabled systemd-networkd-wait-online.service NetworkManager-wait-online.service
@@ -105,8 +107,9 @@ systemctl enable --now NetworkManager-wait-online.service
 See https://www.freedesktop.org/wiki/Software/systemd/NetworkTarget/ for additional information.
 One thing to consider here is that enabling the network wait service can extend boot times if your network is unavailable. The default network timeout is typically set to 120 seconds.
 
-&nbsp;
-**Time Sync Wait Service**
+
+#### Time Sync Wait Service 
+ 
 &nbsp; &nbsp;The final installation step is to enable the service that delays the start of `geoip-update.service` on boot until the system time has been synchronized with an accurate time source by systemd-timesyncd.service.
 ```
 systemctl enable --now systemd-time-wait-sync.service

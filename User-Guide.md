@@ -2,10 +2,12 @@
 
 ## User Guide - GeoIP for nftables
 
-#### Usage
+### Usage
 ***Depending on your file system permissions, you will likely have to execute some of the commands below with sudo or similar to avoid permission errors. You can use*** `sudo -s` ***in a terminal to keep from having to type sudo before every command, then type "exit" to return to your normal user command prompt when you're finished with the setup. Always exercise caution when running with elevated privileges.***
 
 *See the **Notes** section near the end of this document for details on the variable and file naming convention used for GeoIP sets.*
+
+&nbsp;
 
 &nbsp; &nbsp;Now that the installation is complete you can move on to setting up your ruleset. One decision you'll need to make is how to load the new IP address ranges after updating the GeoIP database each month. There are three basic ways to do this.
 
@@ -19,7 +21,7 @@ Both options to restart nftables and flush/refill sets are turned off by default
 
 If you're ***not*** planning to flush and refill GeoIP sets after a database update but would rather restart nftables, then set elements can be defined in your nftables.conf file or your main ruleset. You can include all GeoIP set files in the countrysets directory for easier configuration, or just the set files that you need. With this configuration you'll want to set `restart_nftables=yes` in `/etc/geoip-nft.conf` to automatically restart nftables after a database update. This configuration is typically used on workstations and systems that can tolerate the loss of established connections caused by restarting nftables.
 
-**After backing up your current nftables.conf file,** copy and paste the following code to a new file /etc/nftables.conf (Ubuntu/Debian) or /etc/sysconfig/nftables.conf (Fedora/Red Hat).
+**After backing up your current nftables.conf file,** copy and paste the following code to a new file `/etc/nftables.conf` (Ubuntu/Debian) or `/etc/sysconfig/nftables.conf` (Fedora/Red Hat):
 
 ***nftables.conf***
 ```
@@ -41,7 +43,7 @@ table netdev filter {
     elements = { $US.ipv4, $GB.ipv4 }
   }
 
-	set geoip-netdev6 {
+  set geoip-netdev6 {
     type ipv6_addr
     flags interval
     # Add IPv6 country code elements for the United States, Great Britain and Antarctica.
@@ -61,7 +63,7 @@ table netdev filter {
 # Your other ruleset content here...
 ```
 
-Note the GeoIP "include" lines at the beginning of the file above. This allows you to reference any valid ipv4 or ipv6 country code in your ruleset. **Also note that elements for GeoIP sets are defined here.** You can test the file above by restarting nftables.
+Note the GeoIP "include" lines at the beginning of the file above. This allows you to reference any valid ipv4 or ipv6 country code in your ruleset. **Also note that elements for GeoIP sets are defined here.** Remember to run "ifconfig" in a terminal and replace the `<device_name>` in the ingress chain above with the name of your WAN network interface reported by ifconfig, which is typically something like `enp16s0f0` or `eth0`. You can test the file above by restarting nftables.
 ```
 systemctl restart nftables
 ```
@@ -98,7 +100,7 @@ The script output should show that restarting nftables completed successfully. O
 &nbsp;
 &nbsp; &nbsp;If you ***are*** planning to flush and refill GeoIP sets after a database update, then set elements should be defined in `/etc/nftables/geoip/refill-sets.nft`. GeoIP sets are still defined in your `nftables.conf` file, but without elements defined. The empty sets will be filled by including the `refill-sets.nft` file on the last line of your `nftables.conf` file. With this configuration you'll want to set enable_refill=yes in /etc/geoip-nft.conf to automatically flush and refill GeoIP sets after a database update. This configuration is typically used on servers that need to maintain established connections that would be interrupted by restarting nftables.
 
-**After backing up your current nftables.conf file,** copy and paste the following code to a new file /etc/nftables.conf (Ubuntu/Debian) or /etc/sysconfig/nftables.conf (Fedora/Red Hat).
+**After backing up your current nftables.conf file,** copy and paste the following code to a new file `/etc/nftables.conf` (Ubuntu/Debian) or `/etc/sysconfig/nftables.conf` (Fedora/Red Hat):
 
 ***nftables.conf***
 ```
@@ -115,7 +117,7 @@ table netdev filter {
     # Elements for this set are defined in /etc/nftables/geoip/refill-sets.nft
   }
 
-	set geoip-netdev6 {
+  set geoip-netdev6 {
     type ipv6_addr
     flags interval
     # Leave a reminder here as to where set elements are defined.
@@ -163,7 +165,7 @@ nano /etc/nftables/geoip/refill-sets.nft
 ```
 
 Copy and paste the following code to the file:
-&nbsp;
+
 ***refill-sets.nft***
 ```
 #!/usr/bin/nft -f
@@ -269,7 +271,9 @@ You can also configure systemd to send you an e-mail if the monthly database upd
 ### Country Codes
 
 &nbsp; &nbsp;The `geoip-nft.sh` script builds the country code list from the database itself, instead of using a third party location file that may not be up-to-date. Generating the list directly from the latest GeoIP database file ensures that new and expired country codes are accounted for in the address range sets.
+
 &nbsp; &nbsp;The db-ip.com GeoIP database contains two non-standard country codes according to [their FAQ](https://db-ip.com/faq.php). The ZZ country code is assigned to invalid address blocks that have by definition, no location and owner such as private or multicast IP addresses. The `geoip-nft.sh` script will exclude the ZZ country code and won't create any sets associated with this code.
+
 &nbsp; &nbsp;The database also contains a non-standard country code XK, which is used by the European Commission, Switzerland, the Deutsche Bundesbank, SWIFT, and other organizations as a temporary country code for Kosovo. This temporary code has been used for [more than a decade](https://geonames.wordpress.com/2010/03/08/xk-country-code-for-kosovo/), and the database contains approximately 100 IP address ranges representing tens of thousands of valid IPv4 and IPv6 addresses for this code. The `geoip-nft.sh` script includes the XK country code and will generate sets associated with this code.
 &nbsp; &nbsp;The `geoip-nft.sh` script will automatically  generate sets associated with any new country codes that db-ip.com may add to their database in the future.
 &nbsp;
@@ -278,40 +282,39 @@ You can also configure systemd to send you an e-mail if the monthly database upd
 * To keep things simple, the file naming convention used for country set files uses the same name for the defined country code variable as the filename itself. For example, the IPv4 set file for the United States is named `US.ipv4` and contains a defined variable `US.ipv4`. When you reference `$US.ipv4` in your ruleset you're actually referencing the defined variable name in the file rather than the filename itself. Following the same naming convention, the IPv6 set file for the United States is named `US.ipv6` and contains a defined variable `US.ipv6`. The variable definition in each GeoIP set file contains the IP address ranges for that particular country code and IP protocol. You can open any of the GeoIP set files in your favorite text editor and view the data format as well as details such as the number of address range elements in each set. GeoIP sets are located by default in `/etc/nftables/geoip/countrysets`.
 
 * When you include GeoIP set filenames in your `/etc/nftables/geoip/refill-sets.nft` file, you can include all of the country code files at once to make it easier to add and remove country codes without having to include each individual country code file that you use in your ruleset. Newer versions of nftables starting with v0.9.4 have proper support for include wildcards, so you'll no longer need to include the `include-all.ipv4` and `include-all.ipv6` files to load all GeoIP sets even though they still work great with newer nftables versions.
-&nbsp;
 To include all IPv4 and IPv6 country set files with nftables v0.9.4 and above:
-```
-include "/etc/nftables/geoip/countrysets/*"
-```
-To include all IPv4 only country set files with nftables v0.9.4 and above:
-```
-include "/etc/nftables/geoip/countrysets/*.ipv4"
-```
-To include all IPv6 only country set files with nftables v0.9.4 and above:
-```
-include "/etc/nftables/geoip/countrysets/*.ipv6"
-```
-Older versions of nftables <= 0.9.3 can include all GeoIP sets with either or both of the following:
-```
-include "/etc/nftables/geoip/include-all.ipv4"
-include "/etc/nftables/geoip/include-all.ipv6"
-```
-If your system has a small amount of memory then you can save memory by only including the individual set files that you need.
+  ```
+  include "/etc/nftables/geoip/countrysets/*"
+  ```
+  To include all IPv4 only country set files with nftables v0.9.4 and above:
+  ```
+  include "/etc/nftables/geoip/countrysets/*.ipv4"
+  ```
+  To include all IPv6 only country set files with nftables v0.9.4 and above:
+  ```
+  include "/etc/nftables/geoip/countrysets/*.ipv6"
+  ```
+  Older versions of nftables <= 0.9.3 can include all GeoIP sets with either or both of the following:
+  ```
+  include "/etc/nftables/geoip/include-all.ipv4"
+  include "/etc/nftables/geoip/include-all.ipv6"
+  ```
+  If your system has a small amount of memory then you can save memory by only including the individual set files that you need.
 
 * Errors detected by the `geoip-nft.sh` script will be written to the log file `/etc/geoip-nft-error.log`. Any future errors will be appended to the end of the error log file, which can be deleted at any time. This logging is in addition to error logging done by the journal. If you experience an error, one or more of the following commands should help you determine the cause:
-```
-journalctl -u geoip-update.service
-journalctl -xe
-systemctl status nftables
-```
+  ```
+  journalctl -u geoip-update.service
+  journalctl -xe
+  systemctl status nftables
+  ```
 
 * Be aware that some countries may only have IPv4 addresses or IPv6 addresses. The `geoip-nft.sh` script will list those country codes on the screen when run manually from a terminal. While creating your GeoIP rules it's a good idea to first check the `/etc/nftables/geoip/countrysets` directory to verify that the IPv4 or IPv6 country code file exists. If you reference an IPv4 or IPv6 country code variable that isn't defined then nftables will alert you.
 
 * Although the examples above define GeoIP sets in a netdev table, you can also define sets in [ip, ip6, or inet tables](https://wiki.nftables.org/wiki-nftables/index.php/Nftables_families) to GeoIP filter incoming or outgoing packets. Outgoing packets can be rejected instead of dropped to notify the local client or app that the connection is blocked, saving them from having to wait for the connection to time out. A typical outgoing rule to count and reject IPv4 traffic that matches a GeoIP set named "geoip-inet4" would look like this:
-```
-ip daddr @geoip-inet4 counter reject
-```
-Notice that the previous example matches the destination IP address (daddr) for outgoing packets rather than the source IP address (saddr) used to match incoming packets.
+  ```
+  ip daddr @geoip-inet4 counter reject
+  ```
+  Notice that the previous example matches the destination IP address (daddr) for outgoing packets rather than the source IP address (saddr) used to match incoming packets.
 
 * If you would like to upgrade your version of nftables to something newer than what's available in your distribution's repository, then see the nftables Wiki for good information on [building and installing nftables from sources](https://wiki.nftables.org/wiki-nftables/index.php/Building_and_installing_nftables_from_sources).
 

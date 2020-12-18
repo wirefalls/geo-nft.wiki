@@ -14,7 +14,7 @@ Please supply the following information when reporting an issue:
 * A clear explanation of the problem.
 * Any pertinent details to help us reproduce the issue.
 * The installed versions of your operating system, nftables, and ***GeoIP for nftables.***
-* Any relevant error messages from the /etc/geoip-nft-error.log file, command prompt, or system log.
+* Any relevant error messages from the `/etc/geoip-nft-error.log` file, command prompt, or system log.
 * Issues are best formatted with [GitHub Flavored Markdown](https://guides.github.com/features/mastering-markdown/).
 
 #### Creating a pull request

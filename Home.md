@@ -2,7 +2,6 @@
 
 ## GeoIP for nftables Documentation
 
-&nbsp; &nbsp;
 ***Please see the sidebar to the right (bottom of page for mobile) for links to all available documentation.***
 
 **[[Installation Guide|Installation-Guide]]**

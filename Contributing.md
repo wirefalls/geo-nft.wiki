@@ -6,6 +6,8 @@
 &nbsp; &nbsp;
 The issue tracker should be used to report bugs. Patches can be submitted as a GitHub pull request. If you're a package maintainer, please feel free to contact us if you have any questions.
 
+You can help us by spreading the good word about ***GeoIP for nftables*** online.
+
 **We ask that contributors follow these guidelines when creating an issue or pull request for the project**.
 
 #### Creating an issue

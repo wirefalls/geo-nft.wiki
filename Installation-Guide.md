@@ -67,7 +67,7 @@ ln -sf /etc/nftables/geoip/systemd/geoip-update.timer /etc/systemd/system/geoip-
 ln -sf /etc/nftables/geoip/systemd/geoip-update.service /etc/systemd/system/geoip-update.service
 ```
 
-Then enable the timer to run at boot time, and start it. This will automatically create a soft link to the timer file in `/etc/systemd/system/timers.target.wants/geoip-update.timer`
+Then enable the timer to run at boot time, and start it. This will automatically create a soft link to the timer file in the appropriate system directory.
 ```
 systemctl enable --now geoip-update.timer
 ```

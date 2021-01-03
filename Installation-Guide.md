@@ -84,6 +84,11 @@ systemctl list-timers --all
 
 The next run time for the timer may not be exactly at midnight since the `geoip-update.timer` file has a random 0-300 second delay to allow time for other programs to run that are also scheduled at midnight.
 
+You can get additional information about the `geoip-update.timer` with:
+```
+systemctl show geoip-update.timer
+```
+
 
 #### Network Wait Service  
 

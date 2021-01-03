@@ -72,7 +72,7 @@ Then enable the timer to run at boot time, and start it. This will automatically
 systemctl enable --now geoip-update.timer
 ```
 
-List the systemd timers on your system to verify the `geoip-update.timer` is running.
+List the systemd timers on your system to verify the `geoip-update.timer` is loaded.
 ```
 systemctl -t timer
 ```

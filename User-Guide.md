@@ -301,6 +301,19 @@ To include all IPv4 and IPv6 country set files with nftables v0.9.4 and above:
   ```
   If your system has a small amount of memory then you can save memory by only including the individual set files that you need.
 
+  ***Special note***
+
+  Sometimes when running a script that has more than one include line, nftables will display the following error:
+
+  `Error: syntax error, unexpected include, expecting newline or semicolon`
+
+  If you get this error simply add a semicolon to the end of each include line like this:
+
+  ```
+  include "/etc/nftables/geoip/countrysets/US.ipv4";
+  include "/etc/nftables/geoip/countrysets/GB.ipv6";
+  ```
+
 * Errors detected by the `geoip-nft.sh` script will be written to the log file `/etc/geoip-nft-error.log`. Any future errors will be appended to the end of the error log file, which can be deleted at any time. This logging is in addition to error logging done by the journal. If you experience an error, one or more of the following commands should help you determine the cause:
   ```
   journalctl -u geoip-update.service

@@ -148,7 +148,7 @@ git status
 
 If "git status" shows that your branch is behind 'origin/main' by x number of commits, then you can update your local files to the latest version with:
 ```
-git merge origin/main
+git pull
 ```
 
 Your local files should now be updated. You can run the `geoip-nft.sh` script to verify the new **GeoIP for nftables** version number.

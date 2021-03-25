@@ -4,7 +4,7 @@
 ---
 
 &nbsp;
-Due to the fact that the term "GeoIP" used in the old project name is trademarked, the project has been renamed. Users of v1.0.x of the code will need to uninstall the old version per instructions in the [[Uninstall v1|Uninstall-v1]] document before installing the latest version. I apologize for any inconvenience this may cause.
+Due to the fact that the term "GeoIP" used in the old project name is trademarked, the project has been renamed. Users of v1.0.x of the code will need to uninstall the old version per instructions in the [Uninstall v1.0.x](https://github.com/wirefalls/geo-nft/discussions/10) document before installing the latest version. I apologize for any inconvenience this may cause.
 
 Changing the project name also changes the base install directory name. Most of the project filenames have changed as well.
 

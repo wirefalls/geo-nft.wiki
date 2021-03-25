@@ -22,9 +22,9 @@ Setup begins with creating an `nftables.conf` file for testing. Three example fi
 
 **After backing up your current nftables.conf file,** copy and paste code from one of the example firewalls below to a new file `/etc/nftables.conf` (Ubuntu/Debian) or `/etc/sysconfig/nftables.conf` (Fedora/Red Hat).
 
-[[Example IPv4 only firewall|Example-IPv4]]
-[[Example IPv6 only firewall|Example-IPv6]]
-[[Example IPv4 and IPv6 firewall|Example-IPv4-IPv6]]
+[[Example IPv4 only firewall|Example-IPv4]]  
+[[Example IPv6 only firewall|Example-IPv6]]  
+[[Example IPv4 and IPv6 firewall|Example-IPv4-IPv6]]  
 
 Remember to modify the new `nftables.conf` file that you just created  to change the `device_name` in the ingress chain to match the name of your WAN network interface reported by running `ip a` or `ifconfig` in a terminal. Leave the last line of the file (include line) commented out until all testing is complete. You can test the new `nftables.conf` file by restarting nftables.
 ```

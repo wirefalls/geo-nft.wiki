@@ -1,4 +1,4 @@
-<img height=auto width=100% src="https://github.com/wirefalls/geo-nft/blob/main/media/geo-earth.jpg" alt="Geolocation for nftables">
+<img height=auto width=100% src="https://github.com/wirefalls/geo-nft/blob/main/media/geo-earth.jpg?raw=true" alt="Geolocation for nftables">
 
 ## Installation Guide - Geolocation for nftables
 
@@ -6,11 +6,13 @@
 
 ***Depending on your file system permissions, you will likely have to execute some of the commands below with sudo or similar to avoid permission errors. You can use*** `sudo -s` ***in a terminal to keep from having to type sudo before every command, then type 'exit' to return to your normal user command prompt when you're finished with the installation. Always exercise caution when running with elevated privileges.***
 
-*See the **Notes** section near the end of the [[User Guide|User-Guide]] for details on the variable and file naming convention used for geolocation sets.*
+Begin the installation by checking to see that you have all program dependencies installed. See the Dependencies section of the `README.md` file and verify that each of the required programs is installed on your system. You can use the 'which' command to verify that each program is installed. For example, you can verify that nftables is installed with:
+```
+which nft
+```
+If a blank line is returned by the above command then you'll have to install the missing program.
 
-&nbsp;
-
-Create a directory on your system for the **Geolocation for nftables** project files. The default location is `/etc/nftables/geo-nft`
+Once all dependencies have been installed, create a directory on your system for the **Geolocation for nftables** project files. The default location is `/etc/nftables/geo-nft`. It's recommend to use the default location, but if you do change this then avoid using pathnames with spaces, links or special characters. Create the default directory with:
 ```
   mkdir -p /etc/nftables/geo-nft
 ```
@@ -29,14 +31,9 @@ When you've finished copying the files it's time to set ownership. This command 
   chown -R root:root /etc/nftables/geo-nft
 ```
 
-Next verify that the `geo-nft.sh` script is executable.
+Next set the script to be executable by root.
 ```
-  ls -la /etc/nftables/geo-nft
-```
-
-If not then set the script to be executable.
-```
-  chmod +x /etc/nftables/geo-nft/geo-nft.sh
+  chmod 744 /etc/nftables/geo-nft/geo-nft.sh
 ```
 
 #### Manually running the script
@@ -45,12 +42,12 @@ If not then set the script to be executable.
 cd /etc/nftables/geo-nft
 ```
 
-Run the `geo-nft.sh` script to create and populate the countrysets directory as well as creating the configuration file:
+Run the `geo-nft.sh` script to create and populate the countrysets directory as well as the default configuration files:
 ```
   ./geo-nft.sh
 ```
 
-The `geo-nft.sh` script takes about 10 seconds to run on a system with SSD storage, and will create country specific sets in `/etc/nftables/geo-nft/countrysets`. On a Raspberry Pi 4, the script run time is about 80 seconds, so be patient. The script runs with a verbose output explaining each step, and can be silenced by supplying the `-s` command line argument.
+The `geo-nft.sh` script takes about 11 seconds to run on a system with SSD storage, and will create country specific sets in `/etc/nftables/geo-nft/countrysets`. On a Raspberry Pi 4, the script run time is about 90 seconds, so be patient. The script runs with a verbose output explaining each step, and can be silenced by supplying the `-s` command line argument.
 
 ### Automatic Geolocation Database Updates
 
@@ -123,7 +120,7 @@ systemctl enable --now systemd-time-wait-sync.service
 At this point the basic installation is complete and you can refer to the [[User Guide|User-Guide]] for setting up your ruleset.
 
 ### SELinux
-&nbsp; &nbsp; If you're running SELinux then you'll need to generate a local policy module to give permissions to the `/etc/nftables/geo-nft/geo-nft.sh` script so that it can create and write to necessary files for operation. Instructions for doing this are beyond the scope of this document, but you should be able to find that information online.
+&nbsp; &nbsp; If you're running SELinux then you may need to generate a local policy module to give permissions to the `/etc/nftables/geo-nft/geo-nft.sh` script so that it can create and write to necessary files for operation. Instructions for doing this are beyond the scope of this document, but you should be able to find that information online.
 
 ### Updating *Geolocation for nftables* Source Code
 &nbsp; &nbsp;When new versions of **Geolocation for nftables** are released you can update your installation automatically with Git. This is the easiest way to update the `geo-ntf.sh` script without overwriting any customized configuration files or scripts that you may have. **First, back up your current /etc/nftables/geo-nft directory.**

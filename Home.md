@@ -1,4 +1,4 @@
-<img height=auto width=100% src="https://github.com/wirefalls/geo-nft/blob/main/media/geo-earth.jpg" alt="Geolocation for nftables">
+<img height=auto width=100% src="https://github.com/wirefalls/geo-nft/blob/main/media/geo-earth.jpg?raw=true" alt="Geolocation for nftables">
 
 ## Geolocation for nftables Documentation
 

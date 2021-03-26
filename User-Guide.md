@@ -64,7 +64,7 @@ nano /etc/nftables/geo-nft/refill-sets.conf
 Uncomment the appropriate 'include' line(s) in the first section.
 
 If your version of nftables is >= 0.9.4 then you can uncomment the last 'include' line to include all country sets like this (works with IPv4, IPv6, or both):
-```
+```shell
 # Specify 'include' lines to add to refill-sets.nft.
 # You can add as many include lines as required.
 # ==============================================
@@ -74,7 +74,7 @@ include "/etc/nftables/geo-nft/countrysets/*"
 ```
 
 If your version of nftables is 0.9.3 or older, then you can uncomment one or both of the first two 'include' lines to include all country sets like this:
-```
+```shell
 # Specify 'include' lines to add to refill-sets.nft.
 # You can add as many include lines as required.
 # ==============================================
@@ -90,7 +90,7 @@ The next configuration step is to uncomment the appropriate line(s) in the 'defi
 Continue the configuration by uncommenting the appropriate 'define-ipv4' or 'define-ipv6' line(s) in the second section.
 
 If you're using both IPv4 and IPv6, then you'll want to uncomment both of the `netdev` entries and both of the `inet` entries like this:
-```
+```shell
 
 # Define-Protocol   Table Family   Table Name   Set Name   Country Codes To Fill Set
 # ==================================================================================
@@ -112,7 +112,7 @@ define-ipv6 inet filter geo-inet6 AQ
 ```
 &nbsp;
 If you're using IPv4 only, then you'll want to uncomment the first `netdev` entry and the single `ip` entry like this:
-```
+```shell
 
 # Define-Protocol   Table Family   Table Name   Set Name   Country Codes To Fill Set
 # ==================================================================================
@@ -134,7 +134,7 @@ define-ipv4 ip filter geo-ip4 AD
 ```
 &nbsp;
 If you're using IPv6 only, then you'll want to uncomment the second `netdev` entry and the single `ip6` entry like this:
-```
+```shell
 
 # Define-Protocol   Table Family   Table Name   Set Name   Country Codes To Fill Set
 # ==================================================================================

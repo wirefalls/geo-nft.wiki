@@ -239,7 +239,7 @@ The geo-nft.sh script will now update the geolocation database each month and at
 
 ### Notifications
 
-A systemd path unit can be set up to monitor the `/etc/geo-nft-error.log` file and notify you if a runtime error occurs with the bash script. [This guide](https://www.linux.com/topic/desktop/systemd-services-monitoring-files-and-directories/) has details.
+A systemd path unit can be set up to monitor the `/var/log/geo-nft-error.log` file and notify you if a runtime error occurs with the bash script. [This guide](https://www.linux.com/topic/desktop/systemd-services-monitoring-files-and-directories/) has details.
 
 You can also configure systemd to send you an e-mail if the monthly database update fails. Instructions can be found in [this guide](https://wiki.archlinux.org/index.php/Systemd/Timers#MAILTO).
 &nbsp;
@@ -260,7 +260,7 @@ You can also configure systemd to send you an e-mail if the monthly database upd
 
 * By default the base directory for project files is `/etc/nftables/geo-nft`. If you change the base directory defined in the user configuration file `/etc/geo-nft.conf`, avoid using a pathname with spaces, links or special characters as this may cause the script to fail.
 
-* Errors detected by the `geo-nft.sh` script will be written to the log file `/etc/geo-nft-error.log`. Any future errors will be appended to the end of the error log file, which can be deleted at any time. This logging is in addition to error logging done by the journal. If you experience an error, one or more of the following commands should help you determine the cause:
+* Errors detected by the `geo-nft.sh` script will be written to the log file `/var/log/geo-nft-error.log`. Any future errors will be appended to the end of the error log file, which can be deleted at any time. This logging is in addition to error logging done by the journal. If you experience an error, one or more of the following commands should help you determine the cause:
   ```
   journalctl -u geo-update.service
   journalctl -xe

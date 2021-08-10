@@ -107,9 +107,10 @@ table ip6 filter {
 }
 
 # Include the refill-sets.nft script at the end of your nftables.conf file to
-# fill empty geolocation sets during system startup. Uncomment the next line
-# after your refill-sets.nft script is manually tested and working.
-#include "/etc/nftables/geo-nft/refill-sets.nft"
+# fill empty geolocation sets during system startup. The filename includes an
+# asterisk to allow nftables to load in case the file isn't found. Uncomment the
+# next line after your refill-sets.nft script is manually tested and working.
+#include "/etc/nftables/geo-nft/*refill-sets.nft"
 ```
 
 Remember to change the `device_name` in the ingress chain above to match the name of your WAN network interface reported by running `ip a` or `ifconfig` in a terminal. The interface name is typically something like `enp16s0f0` or `eth0`. If the name happens to be `eth0` then the line would look like this:

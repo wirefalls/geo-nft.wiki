@@ -170,9 +170,9 @@ Once you have the `refill-sets.nft` file working manually you'll need to uncomme
 nano /etc/nftables.conf
 ```
 
-Uncomment the last 'include' line in the file so it looks like this.
+Uncomment the last 'include' line in the file so it looks like this. Note that the filename includes an asterisk to allow nftables to load if the file isn't found.
 ```
-include "/etc/nftables/geo-nft/refill-sets.nft"
+include "/etc/nftables/geo-nft/*refill-sets.nft"
 ```
 Save the file and exit the text editor.
 

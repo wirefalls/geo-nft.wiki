@@ -6,6 +6,8 @@
 &nbsp; &nbsp;
 The issue tracker should be used to report bugs. Patches can be submitted as a GitHub pull request. If you're a package maintainer, please feel free to contact us if you have any questions.
 
+If you need help with installation or setup, please ask questions on the [Discussions Page](https://github.com/wirefalls/geo-nft/discussions) instead of using the issue tracker.
+
 You can help us by spreading the good word about ***Geolocation for nftables*** online.
 
 **We ask that contributors follow these guidelines when creating an issue or pull request for the project**.
@@ -16,7 +18,7 @@ Please supply the following information when reporting an issue:
 * A clear explanation of the problem.
 * Any pertinent details to help us reproduce the issue.
 * The installed versions of your operating system, nftables, and ***Geolocation for nftables.***
-* Any relevant error messages from the `/etc/geo-nft-error.log` file, command prompt, or system log.
+* Any relevant error messages from the `/var/log/geo-nft-error.log` file, command prompt, or system log.
 * Issues are best formatted with [GitHub Flavored Markdown](https://guides.github.com/features/mastering-markdown/).
 
 #### Creating a pull request

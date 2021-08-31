@@ -100,8 +100,8 @@ table ip filter {
     # local apps and clients from having to wait for the connection to time out.
     ip daddr @geo-ip4 counter reject comment "Reject destination addresses in set geo-ip4"
 
-    # Allow new outgoing HTTP/HTTPS packets.
-    meta l4proto { tcp, udp } @th,16,16 { 80, 443 } ct state new counter accept comment "Allow new HTTP/HTTPS out"
+    # Allow outgoing HTTP/HTTPS packets.
+    meta l4proto { tcp, udp } @th,16,16 { 80, 443 } counter accept comment "Allow outgoing HTTP/HTTPS packets"
 
     # Accept all other outgoing traffic.
     counter accept comment "Accept all other outgoing traffic"

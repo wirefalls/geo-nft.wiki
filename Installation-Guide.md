@@ -154,5 +154,48 @@ Your local files should now be updated. You can run the `geo-nft.sh` script to v
 sudo geo-nft
 ```
 &nbsp;
+### Uninstalling *Geolocation for nftables*
+The following instructions explain how to uninstall the program.  
+
+Begin by remove the soft link to the geo-nft.sh script in /usr/sbin
+```
+sudo rm /usr/sbin/geo-nft
+```
+Stop the geo-update.timer
+```
+sudo systemctl stop geo-update.timer
+```
+Disable the geo-update.timer
+```
+sudo systemctl disable geo-update.timer
+```
+List all systemd timers to verify the geoip-update.timer has been removed.
+```
+sudo systemctl list-timers --all
+```
+Next, stop the geo-update.service
+```
+sudo systemctl stop geo-update.service
+```
+Disable the geo-update.service
+```
+sudo systemctl disable geo-update.service
+```
+Back up any customized files that you created in the /etc/nftables/geo-nft directory (such as refill-sets.nft) to a safe place.  
+
+Remove the /etc/nftables/geo-nft directory and it's contents.
+```
+sudo rm -R /etc/nftables/geo-nft
+```
+Remove the old /etc/geo-nft.conf file.
+```
+sudo rm -f /etc/geo-nft.conf
+```
+Remove the /etc/geo-nft-error.log file if it exists.
+```
+sudo rm -f /var/log/geo-nft-error.log
+```
+The uninstall is complete.
+&nbsp;
 ---
 ***Geolocation for nftables*** documentation is licensed under the [GNU GPLv2](https://github.com/wirefalls/geo-nft/blob/main/LICENSE) (or at your option, any later version).

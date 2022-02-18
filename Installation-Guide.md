@@ -191,7 +191,7 @@ Remove the /etc/geo-nft.conf file.
 ```
 sudo rm -f /etc/geo-nft.conf
 ```
-Remove the /etc/geo-nft-error.log file if it exists.
+Remove the /var/log/geo-nft-error.log file if it exists.
 ```
 sudo rm -f /var/log/geo-nft-error.log
 ```

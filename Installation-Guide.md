@@ -169,7 +169,7 @@ Disable the geo-update.timer
 ```
 sudo systemctl disable geo-update.timer
 ```
-List all systemd timers to verify the geoip-update.timer has been removed.
+List all systemd timers to verify the geo-update.timer has been removed.
 ```
 sudo systemctl list-timers --all
 ```

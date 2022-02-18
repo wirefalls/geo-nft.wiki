@@ -187,7 +187,7 @@ Remove the /etc/nftables/geo-nft directory and it's contents.
 ```
 sudo rm -R /etc/nftables/geo-nft
 ```
-Remove the old /etc/geo-nft.conf file.
+Remove the /etc/geo-nft.conf file.
 ```
 sudo rm -f /etc/geo-nft.conf
 ```

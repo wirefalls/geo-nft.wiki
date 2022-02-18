@@ -3,4 +3,4 @@
 ### Copyright Notice
 ---
 &nbsp; &nbsp;
-***Geolocation for nftables*** -  Copyright © 2020 - 2021 **Wirefalls** - [GitHub.com/wirefalls](https://github.com/wirefalls)
+***Geolocation for nftables*** -  Copyright © 2020 - 2022 **Wirefalls** - [GitHub.com/wirefalls](https://github.com/wirefalls)

@@ -196,6 +196,7 @@ Remove the /etc/geo-nft-error.log file if it exists.
 sudo rm -f /var/log/geo-nft-error.log
 ```
 The uninstall is complete.
+
 &nbsp;
 ---
 ***Geolocation for nftables*** documentation is licensed under the [GNU GPLv2](https://github.com/wirefalls/geo-nft/blob/main/LICENSE) (or at your option, any later version).

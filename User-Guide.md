@@ -279,7 +279,7 @@ You can also configure systemd to send you an e-mail if the monthly database upd
 &nbsp; &nbsp;
 
 ### Troubleshooting
-The following commands can help you troubleshoot your nftables ruleset. They will allow you to see how many packets match each firewall rule that uses a [counter](https://wiki.nftables.org/wiki-nftables/index.php/Counters). The examples below support both IPv4 and IPv6, so each command use the `inet` table family. You can replace `inet` with `ip` or `ip6` if you're using IPv4 only or IPv6 only, respectively.
+The following commands can help you troubleshoot your nftables ruleset. They will allow you to see how many packets match each firewall rule that uses a [counter](https://wiki.nftables.org/wiki-nftables/index.php/Counters). The examples below support both IPv4 and IPv6, so each command uses the `inet` table family. You can replace `inet` with `ip` or `ip6` if you're using IPv4 only or IPv6 only, respectively.
 
 To list your input chain:
 ```

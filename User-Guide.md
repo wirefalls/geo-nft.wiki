@@ -243,6 +243,7 @@ A systemd path unit can be set up to monitor the `/var/log/geo-nft-error.log` fi
 
 You can also configure systemd to send you an e-mail if the monthly database update fails. Instructions can be found in [this guide](https://wiki.archlinux.org/index.php/Systemd/Timers#MAILTO).
 &nbsp;
+
 ### Country Codes
 
 &nbsp; &nbsp;The `geo-nft.sh` script builds the country code list from the database itself, instead of using a third party location file that may not be up-to-date. Generating the list directly from the latest geolocation database file ensures that new and expired country codes are accounted for in the address range sets.
@@ -252,6 +253,7 @@ You can also configure systemd to send you an e-mail if the monthly database upd
 &nbsp; &nbsp;The database also contains a non-standard country code XK, which is used by the European Commission, Switzerland, the Deutsche Bundesbank, SWIFT, and other organizations as a temporary country code for Kosovo. This temporary code has been used for [more than a decade](https://geonames.wordpress.com/2010/03/08/xk-country-code-for-kosovo/), and the database contains approximately 100 IP address ranges representing tens of thousands of valid IPv4 and IPv6 addresses for this code. The `geo-nft.sh` script includes the XK country code and will generate sets associated with this code.
 &nbsp; &nbsp;The `geo-nft.sh` script will automatically  generate sets associated with any new country codes that db-ip.com may add to their database in the future.
 &nbsp;
+
 ### Notes
 
 * **Geolocation for nftables** v2.1.0 or greater now checks all country codes referenced in the `refill-sets.conf` file to verify that address ranges for those country codes exist in the updated database each month, preventing nftables errors. The refill-sets.nft script is now created on-the-fly to flush and fill your geolocation sets. The old method of manually creating the refill script is no longer recommended since it doesn't do any country code error checking.
@@ -274,6 +276,73 @@ You can also configure systemd to send you an e-mail if the monthly database upd
 * The following examples will give you an idea of how long it takes the `geo-nft.sh` script to run. The script creates ~500 IPv4 and IPv6 set files from the geolocation database in about 11 seconds on a low power 4 core 2200ge server with SSD storage. The script takes about 90 seconds to do the same task on a Raspberry Pi 4 with SD card storage. A number of variables will affect the run time, such as processor speed, storage speed, and whether you generate IPv4 sets, IPv6 sets, or both.
 
 * While the `geo-nft.sh` script does an extensive amount of error checking, nothing is infallible. If you find a use case that could benefit from better error checking, please use the issue tracker to report the problem.
+&nbsp; &nbsp;
+
+### Troubleshooting
+The following commands can help you troubleshoot your nftables ruleset. They will allow you to see how many packets match each firewall rule that uses a [counter](https://wiki.nftables.org/wiki-nftables/index.php/Counters). The examples below support both IPv4 and IPv6, so each command use the `inet` table family. You can replace `inet` with `ip` or `ip6` if you're using IPv4 only or IPv6 only, respectively.
+
+To list your input chain:
+```
+sudo nft list chain inet filter input
+```
+To list your output chain:
+```
+sudo nft list chain inet filter output
+```
+To list the set `geo-ssh` in table inet filter:
+```
+sudo nft list set inet filter geo-ssh
+```
+To list the set `geo-ssh6` in table inet filter:
+```
+sudo nft list set inet filter geo-ssh6
+```
+To list all sets in table inet filter:
+```
+sudo nft list sets inet filter
+```
+To list your entire ruleset including set elements:
+```
+sudo nft list ruleset
+```
+To list your entire ruleset without displaying set elements:
+```
+sudo nft -t list ruleset
+```
+&nbsp; &nbsp;
+
+---
+ #### Logging
+
+
+&nbsp; &nbsp;An additional troubleshooting method is to employ logging. If you want to see which packets don't match any of the rules in your input chain, add a rule just above the final rule so that it logs some of those packets (with a prefix) to your system log. Then you can grep your system log using the prefix to see which packets don't match your input chain rules. This is the rule to add, which also shows the existing final rule in your input chain:
+```
+# Log some of the packets (using a prefix) that don't match any rules in the input chain.
+limit rate 3/second log prefix "[nft] input no match: " counter comment "Log and rate limit packets that don't match any input rules"
+
+# Drop all other incoming traffic.
+counter drop comment "Drop all other incoming traffic"
+```
+Then grep your system log for a list of packets that don't match any input rules. Substitute the pathname of your system log if different from the example below.
+```
+sudo grep -i -F '[nft] input no match:' /var/log/syslog
+```
+You can also add a similar rule to other chains, changing 'input' in the prefix to match the chain name.
+
+---
+#### Listening Ports
+&nbsp; &nbsp;Another good troubleshooting tip is to list all of the ports that your server is listening to, so that you can verify that your firewall rules match those ports, and protect all of them.
+```
+sudo netstat -ltup
+```
+You can print service names instead of port numbers by adding the -n flag.
+```
+sudo netstat -lntup
+```
+Nmap can also be used to give information about your server ports.
+```
+sudo nmap -n -PN -sT -sU -p- localhost
+```
 &nbsp; &nbsp;
 
 ---

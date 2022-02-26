@@ -10,6 +10,8 @@
 
 **[[Uninstall Instructions|Installation-Guide#uninstalling-geolocation-for-nftables]]**
 
+If you find ***Geolocation for nftables*** useful, please consider giving us a **Star** at the top of the [main project page](https://github.com/wirefalls/geo-nft).
+
 ### About Geolocation for nftables
 
 &nbsp; &nbsp;The project was created for people looking to do firewall geolocation filtering on a variety of different systems with nftables. It provides a full featured program that's easy to set up and use. The following is an outline of the feature set that the project was designed to provide. It offers some background on the various program features and design decisions.

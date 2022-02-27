@@ -289,13 +289,13 @@ To list your output chain:
 ```
 sudo nft list chain inet filter output
 ```
-To list the set `geo-ssh` in table inet filter:
+To list the set `geo-inet4` in table inet filter:
 ```
-sudo nft list set inet filter geo-ssh
+sudo nft list set inet filter geo-inet4
 ```
-To list the set `geo-ssh6` in table inet filter:
+To list the set `geo-inet6` in table inet filter:
 ```
-sudo nft list set inet filter geo-ssh6
+sudo nft list set inet filter geo-inet6
 ```
 To list all sets in table inet filter:
 ```

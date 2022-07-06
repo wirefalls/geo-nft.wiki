@@ -231,7 +231,7 @@ If you only want to geolocation filter incoming traffic then you can remove the 
 ```
 sudo nft list chain netdev filter ingress
 ```
-The geo-nft.sh script will now update the geolocation database each month and atomically flush and refill geolocation sets without interrupting your computer's connections. In the event that your system is turned off during the scheduled monthly database update then the `geo-nft.sh` script will run during the next system startup. The setup for this configuration is now complete.   
+The geo-nft.sh script will now update the geolocation database each month and atomically flush and refill geolocation sets without interrupting your computer's connections. In the event that your system is turned off during the scheduled monthly database update then the `geo-nft.sh` script will run during the next system startup. The setup for this configuration is now complete. If you like Geolocation for nftables please consider giving the project a Star at the top of the main project page, as this allows people to find us easier here on GitHub.
 &nbsp;
 
 ---

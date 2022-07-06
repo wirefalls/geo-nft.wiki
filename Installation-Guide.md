@@ -117,7 +117,7 @@ One thing to consider here is that enabling the network wait service can extend 
 systemctl enable --now systemd-time-wait-sync.service
 ```
 
-At this point the basic installation is complete and you can refer to the [[User Guide|User-Guide]] for setting up your ruleset.
+At this point the basic installation is complete and you can refer to the [[User Guide|User-Guide]] for setting up your ruleset. If you like Geolocation for nftables please consider giving the project a Star at the top of the main project page, as this allows people to find us easier here on GitHub.
 
 ### SELinux
 &nbsp; &nbsp; If you're running SELinux then you may need to generate a local policy module to give permissions to the `/etc/nftables/geo-nft/geo-nft.sh` script so that it can create and write to necessary files for operation. Instructions for doing this are beyond the scope of this document, but you should be able to find that information online.
